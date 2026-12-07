@@ -11,11 +11,11 @@ import { applyPureQuote, collectionLines, quotePureCart, type PureCollection, ty
 
 const money = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
 
-export default function PurePeptideLabsStorefront() {
+export default function PurePeptideLabsStorefront({repCode}:{repCode?:string} = {}) {
   usePageMeta('Pure Peptide Labs | A considered collection for research', 'Explore individual products and thoughtfully grouped research collections.', `${PURE_STORE.assets}/hero-aqua.webp`);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
-  const requestedRep = searchParams.get('rep');
+  const requestedRep = repCode ?? searchParams.get('rep');
   const [representative, setRepresentative] = useState<{code:string;name:string}|null>(null);
   const [repError,setRepError] = useState('');
   useEffect(()=>{let cancelled=false; setRepresentative(null);setRepError('');

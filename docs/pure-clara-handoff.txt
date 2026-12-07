@@ -1,6 +1,6 @@
 Pure Peptide Labs / Clara Santoyo — December 7, 2026
 
-Storefront: /purepeptidelabs?rep=CLARASANTOYO
+Storefront: /purepeptidesclara (legacy /purepeptidelabs?rep=CLARASANTOYO remains valid)
 Rep portal: /rep/pure-sales (also selected from /rep for a linked Pure rep)
 Owner dashboard: /admin/pure-sales; linked from Lily's existing store dashboard.
 Login: /login?portal=rep&brand=purepeptidelabs

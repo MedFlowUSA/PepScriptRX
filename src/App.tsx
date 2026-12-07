@@ -599,6 +599,7 @@ export default function App() {
           <Route path="/vitality" element={<VitalityStorefront />} />
           <Route path="/316" element={<Powered316Storefront />} />
           <Route path="/purepeptidelabs" element={<PurePeptideLabsStorefront />} />
+          <Route path="/purepeptidesclara" element={<PurePeptideLabsStorefront repCode="CLARASANTOYO" />} />
           <Route path="/vitalityinstitutelabs" element={<Navigate to="/vitality" replace />} />
           <Route path="/sandman" element={<SandmanStorefront />} />
           <Route path="/sandmanwellnesslabs" element={<Navigate to="/sandman" replace />} />
