@@ -13,7 +13,7 @@ export function savePureReferral(storage:StorageLike,code:string,now=Date.now())
 export function withPureRep<T extends object>(cart:T,code:string) {
   const child=code!=='LILY60';
   return {...cart,rep:code,commission_owner:code,scope_code:'PUREPEPTIDELABS',
-    commission_rate:child?.4:.6,direct_store_commission:child?0:.6,
-    downline_commission:child?.4:0,override_commission:child?.2:0,
+    commission_rate:child?.4:.7,direct_store_commission:child?0:.7,
+    downline_commission:child?.4:0,override_commission:child?.3:0,
     parent_type:child?'pure_downline':'direct_store'};
 }

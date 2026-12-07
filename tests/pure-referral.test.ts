@@ -11,6 +11,6 @@ test('Pure attribution survives repeat visits, expires, and supports explicit ow
  savePureReferral(storage,'LILY60',102);assert.equal(readPureReferral(storage,103),'LILY60');
  const cart=withPureRep({items:[{id:'product'}],total:100},'CLARASANTOYO');
  assert.equal(cart.rep,'CLARASANTOYO');assert.equal(cart.scope_code,'PUREPEPTIDELABS');
- assert.equal(cart.commission_rate,.4);assert.equal(cart.override_commission,.2);
- assert.equal(withPureRep(cart,'LILY60').commission_rate,.6);
+ assert.equal(cart.commission_rate,.4);assert.equal(cart.override_commission,.3);
+ assert.equal(withPureRep(cart,'LILY60').commission_rate,.7);
 });

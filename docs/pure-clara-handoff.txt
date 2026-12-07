@@ -18,10 +18,10 @@ Supabase hashes credentials. No password is kept in this release.
 Lily Graham's existing verified account is lilypurepeptides@gmail.com. Its
 partner_admin_limited access is retained; no credentials were changed.
 
-Pure direct allocation now follows the requested 60% Lily / 40% platform.
-Clara allocation is 40% Clara / 20% Lily / 40% platform. The basis remains
+Pure direct allocation now follows the requested 70% Lily / 30% platform.
+Clara allocation is 40% Clara / 30% Lily / 30% platform. The basis remains
 max(0, merchandise subtotal - discounts - cost of goods), excluding shipping.
-Pure scope, distributor configuration and direct-owner settings are 60%; the
+Pure scope, distributor configuration and direct-owner settings are 70%; the
 shared LILY60 payee row remains at its previous rate because Pure PetTides also
 uses it. Pure now uses its own scope rate, captured on each NEW order. Existing
 orders and ledgers are not re-rated. Pure PetTides is not changed.
@@ -61,3 +61,7 @@ Release status: database migration 20261207120000 applied successfully. Existing
 payees, other scopes, historical commission ledgers and payouts were unchanged.
 Frontend build is verified locally but not published. Automatic approval review
 blocked pushing to main/deploying pending explicit publication approval.
+
+December 7 allocation revision: direct Lily 70/platform30; Clara40/Lily30/platform30.
+Migration 20261207130000 changes only future Pure allocation. Existing order
+snapshots and historical payouts retain their original rates.

@@ -34,7 +34,7 @@ test('checkout reuses the platform cart contract and excludes unknown or unavail
   assert.equal(cart.rep, 'LILY60');
   assert.equal(cart.parent_brand_id, null);
   assert.equal(cart.override_commission, 0);
-  assert.equal(cart.commission_rate, 0.60);
+  assert.equal(cart.commission_rate, 0.70);
   assert.equal(buildPureCart([p], { [p.id]: 1.5 }).items.length, 0);
   assert.equal(pureProductImage(p), `${PURE_STORE.assets}/vial-aqua.webp`);
 });
@@ -52,7 +52,7 @@ test('approved GLOW shared records still require Pure publication and Pure prici
     assert.equal(mapPureCatalogRow({ ...row, product: { ...row.product, partner_slug: 'another-store' } }), null);
   }
   assert.equal(mapPureCatalogRow({ ...fixture, product: { ...fixture.product!, partner_slug: 'guy' } }), null);
-  assert.equal(PURE_STORE.commissionRate, .60);
+  assert.equal(PURE_STORE.commissionRate, .70);
 });
 
 test('owner seed creates no identity, guessed email, catalog rows, or payout mutation', () => {
