@@ -1,3 +1,4 @@
+import PureSalesDashboard from './pages/rep/PureSalesDashboard';
 import PurePetTides from './pages/public/PurePetTides';
 import AdminPurePetTides from './pages/admin/AdminPurePetTides';
 import PetTides from './pages/public/PetTides';
@@ -667,6 +668,7 @@ export default function App() {
             <Route path="/admin/customer-activity"      element={<SandmanOrAdminPage mode="customers" fallback={<VitalityBlockedAdminPage element={<RockPhormOrAdminPage rockphorm={<AdminRockPhorm mode="customers" />} fallback={<PlatformOrScopedAdminPage platform={<AdminCustomerActivity />} scoped={<AdminAactivatedPartnerTools mode="customer" />} />} />} />} />} />
             <Route path="/admin/product-performance"    element={<SandmanOrAdminPage mode="analytics" fallback={<VitalityBlockedAdminPage element={<RockPhormOrAdminPage rockphorm={<AdminRockPhorm mode="products" />} fallback={<AdminAactivatedPartnerTools mode="product" />} />} />} />} />
             <Route path="/admin/store-settings"         element={<SandmanOrAdminPage mode="store-settings" fallback={<VitalityOrAdminPage mode="store-settings" fallback={<RockPhormOrAdminPage rockphorm={<AdminRockPhorm mode="store-settings" />} fallback={<AdminAactivatedPartnerTools mode="store-settings" />} />} />} />} />
+            <Route path="/admin/pure-sales" element={<PureSalesDashboard owner/>}/>
             <Route path="/admin/pure-collections" element={<AdminPureCollections/>}/>
             <Route path="/admin/marketing-assets"       element={<PartnerMarketingAdminPage />} />
             <Route path="/admin/payouts"                element={<FinancialAdminPage element={<RockPhormOrAdminPage rockphorm={<AdminRockPhorm mode="commission" />} fallback={<PlatformOrScopedAdminPage platform={<AdminPayouts />} scoped={<AdminAactivatedPartnerTools mode="payouts" />} />} />} />} />
@@ -692,6 +694,7 @@ export default function App() {
           <Route element={<ProtectedRoute roles={['rep']} />}>
             <Route element={<AactivatedRepAccessGate />}>
               <Route path="/rep"           element={<RepDashboard />} />
+              <Route path="/rep/pure-sales" element={<PureSalesDashboard/>}/>
               <Route path="/rep/dashboard" element={<RepDashboard />} />
               <Route path="/rep/starter-kits" element={<AactivatedStarterKits />} />
             </Route>

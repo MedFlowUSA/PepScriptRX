@@ -1,3 +1,4 @@
+import PureSalesDashboard from './PureSalesDashboard';
 import { useCallback, useEffect, useState } from 'react';
 import { QRCodeSVG } from 'qrcode.react';
 import DashLayout from '../../components/layout/DashLayout';
@@ -126,6 +127,7 @@ export default function RepDashboard() {
     window.setTimeout(() => setCopiedTool(''), 1800);
   }
 
+  if (rep?.brand_id === 'purepeptidelabs') return <PureSalesDashboard/>;
   return (
     <DashLayout title="My Dashboard" navItems={isAactivatedRepPortal ? AACTIVATED_REP_NAV : REP_NAV}>
       {loading ? (

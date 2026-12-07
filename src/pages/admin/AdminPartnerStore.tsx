@@ -172,6 +172,7 @@ export default function AdminPartnerStore({ mode = 'dashboard' }: Props) {
     <DashLayout title={pageTitle(tenant, mode)} navItems={navItems}>
       <div className="space-y-6">
         <ScopeBanner tenant={tenant} />
+        {tenant.brandId===PURE_STORE.slug&&<p><Link to="/admin/pure-sales">Representatives, sales & commission history</Link></p>}
         {tenant.brandId === PURE_STORE.slug && <div className="card"><div className="card-body"><strong>Your commission: {PURE_STORE.commissionRate * 100}% of commissionable margin</strong><p style={{ marginBottom: 0 }}>Direct platform owner · No parent override. Calculated on product sales after discounts and cost of goods; shipping is excluded.</p></div></div>}
         {message && <div className="alert alert-success">{message}</div>}
         {error && <div className="alert alert-error">{error}</div>}

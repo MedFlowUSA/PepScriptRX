@@ -1,0 +1,63 @@
+Pure Peptide Labs / Clara Santoyo — December 7, 2026
+
+Storefront: /purepeptidelabs?rep=CLARASANTOYO
+Rep portal: /rep/pure-sales (also selected from /rep for a linked Pure rep)
+Owner dashboard: /admin/pure-sales; linked from Lily's existing store dashboard.
+Login: /login?portal=rep&brand=purepeptidelabs
+
+Clara's exact email remains unconfirmed. No auth user, invitation, initial
+password or payout email has been created. A screenshot was referenced but no
+readable new image/address was provided. Never infer the address or substitute
+Lily's email. After confirmation, provision her identity through Supabase Auth,
+attach profiles.role=rep, brand_id/store_slug=purepeptidelabs and the existing
+CLARASANTOYO reps.profile_id. Use the supported invitation/set-password flow:
+the existing temporary-password provisioning flow requires at least 12 characters.
+The invitation requires Clara to choose her own password before normal login;
+Supabase hashes credentials. No password is kept in this release.
+
+Lily Graham's existing verified account is lilypurepeptides@gmail.com. Its
+partner_admin_limited access is retained; no credentials were changed.
+
+Pure direct allocation now follows the requested 60% Lily / 40% platform.
+Clara allocation is 40% Clara / 20% Lily / 40% platform. The basis remains
+max(0, merchandise subtotal - discounts - cost of goods), excluding shipping.
+Pure scope, distributor configuration and direct-owner settings are 60%; the
+shared LILY60 payee row remains at its previous rate because Pure PetTides also
+uses it. Pure now uses its own scope rate, captured on each NEW order. Existing
+orders and ledgers are not re-rated. Pure PetTides is not changed.
+
+Rates remain configurable through checkout_scopes and reps. Child commission
+and override must equal Pure's owner allocation; inconsistent settings fail
+closed. The server captures immutable attribution/rates before payment. It
+uses the existing locked, idempotent paid-order finalizer, commission_ledger,
+wallet_entries and payment_reconciliation_events. No parallel payout system.
+Refund events remain deduplicated manual-financial-review records, as in the
+existing platform. The dashboard labels those adjustments without claiming
+the refund has automatically reversed a paid commission.
+
+Attribution: explicit ?rep= selects an active Pure child verified by server RPC;
+browser retention lasts 30 days and survives refresh/repeat visits. An explicit
+?rep=LILY60 resets to the owner. The checkout cart carries the rep while retaining
+Pure scope/catalog/pricing. Server rejects reps outside Lily's Pure tree and
+locks rep_id and rates on the order. The original bare storefront URL remains.
+
+Access: authenticated dashboard RPC checks owner identity/verified auth email,
+platform-admin status or own child-rep identity. Child dashboard omits others'
+commissions. Restrictive RLS caps child reads on reps, orders, commissions and
+payouts. Anonymous and unrelated identities cannot use the dashboard.
+
+Verification: production-schema rollback rehearsals cover both rep paths with
+and without PURE25, exact $100 splits, duplicate callbacks, duplicate refund
+events, cancellation, immutable attribution and rate snapshots, owner access,
+child RPC access, direct-table RLS, and unrelated-rep denial. Browser checks
+cover desktop/mobile branding, real rep lookup, repeat visits, explicit owner reset,
+and cart-to-checkout attribution. No
+verification orders, payments, emails or payouts are committed. Production
+build and targeted lint pass. Pure unit tests cover attribution and catalog.
+The full suite also exposes an existing unrelated referral-agreement PDF test
+failure caused by CRLF text (WinAnsi cannot encode carriage return).
+
+Release status: database migration 20261207120000 applied successfully. Existing
+payees, other scopes, historical commission ledgers and payouts were unchanged.
+Frontend build is verified locally but not published. Automatic approval review
+blocked pushing to main/deploying pending explicit publication approval.

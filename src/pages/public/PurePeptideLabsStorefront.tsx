@@ -6,6 +6,7 @@ import { supabase } from '../../lib/supabase';
 import { computeInventoryStatus } from '../../lib/inventoryStatus';
 import { buildPureCart, mapPureCatalogRow, PURE_CATALOG_SELECT, PURE_STORE, pureProductImage, type PureCatalogProduct, type PureCatalogRow } from '../../lib/purePeptideLabsCatalog';
 import './PurePeptideLabsStorefront.css';
+import { readPureReferral, savePureReferral, withPureRep } from '../../lib/pureReferral';
 import { applyPureQuote, collectionLines, quotePureCart, type PureCollection, type PureQuote } from '../../lib/pureCollections';
 
 const money = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
@@ -14,6 +15,17 @@ export default function PurePeptideLabsStorefront() {
   usePageMeta('Pure Peptide Labs | A considered collection for research', 'Explore individual products and thoughtfully grouped research collections.', `${PURE_STORE.assets}/hero-aqua.webp`);
   const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
+  const requestedRep = searchParams.get('rep');
+  const [representative, setRepresentative] = useState<{code:string;name:string}|null>(null);
+  const [repError,setRepError] = useState('');
+  useEffect(()=>{let cancelled=false; setRepresentative(null);setRepError('');
+    const code=requestedRep?.trim().toUpperCase() || readPureReferral(localStorage);
+    void supabase?.rpc('pure_store_representative',{p_code:code}).then(({data,error})=>{
+      if(cancelled)return;
+      if(error||!data){setRepError('This representative link is unavailable. Please use the store owner link.');return;}
+      setRepresentative(data);savePureReferral(localStorage,data.code);
+    });return ()=>{cancelled=true;};
+  },[requestedRep]);
   const [preferredView] = useState(() => {
     try { return localStorage.getItem('purepeptidelabs_view') === 'his' ? 'his' : 'hers'; }
     catch { return 'hers'; }
@@ -46,8 +58,8 @@ export default function PurePeptideLabsStorefront() {
     } catch { return {}; }
   });
   useEffect(() => {
-    if (status !== 'ready') return;
-    const next = buildPureCart(products, quantities);
+    if (status !== 'ready' || !representative) return;
+    const next = withPureRep(buildPureCart(products, quantities), representative.code);
     if(Object.entries(bundleQuantities).some(([id,qty])=>qty>0&&!collections.some(c=>c.id===id))){setQuote(null);setQuoteBusy(false);setCartMessage('A collection in your bag is no longer published. Remove it before continuing.');return;}
     const lines = [...next.items, ...collections.flatMap(c=>bundleQuantities[c.id]>0?collectionLines(c,bundleQuantities[c.id]):[])];
     let cancelled=false;
@@ -64,7 +76,7 @@ export default function PurePeptideLabsStorefront() {
       } catch { /* Leave other stores' cart storage alone. */ }
     }
     return ()=>{cancelled=true;};
-  }, [products, quantities, status, collections, bundleQuantities]);
+  }, [products, quantities, status, collections, bundleQuantities, representative]);
   useEffect(() => {
     let cancelled = false;
     async function load() {
@@ -100,17 +112,19 @@ export default function PurePeptideLabsStorefront() {
   const categories = useMemo(() => [...new Set(products.map((p) => p.category))], [products]);
   const visible = products.filter((p) => (!category || p.category === category)
     && `${p.product_name} ${p.strength} ${p.category}`.toLowerCase().includes(query.trim().toLowerCase()));
-  const cart = buildPureCart(products, quantities);
+  const cart = withPureRep(buildPureCart(products, quantities),representative?.code ?? PURE_STORE.owner);
   const count = (quote?.items??cart.items).reduce((sum, p) => sum + p.qty, 0);
   const setQty = (id: string, qty: number) => setQuantities((current) => ({ ...current, [id]: Math.max(0, qty) }));
   function checkout() {
-    if (!quote?.items.length || quoteBusy) return;
+    if (!quote?.items.length || quoteBusy || !representative) return;
     sessionStorage.setItem('pepscriptrx_portal_cart', JSON.stringify(applyPureQuote(cart,quote)));
-    navigate(`/start?scope=${PURE_STORE.scope}&source=${PURE_STORE.slug}&rep=${PURE_STORE.owner}&brand=${PURE_STORE.slug}`);
+    navigate(`/start?scope=${PURE_STORE.scope}&source=${PURE_STORE.slug}&rep=${representative.code}&brand=${PURE_STORE.slug}`);
   }
   return <PublicLayout isolatedPortal portalHomePath="/purepeptidelabs" portalName={PURE_STORE.name}
     portalLogoSrc={`${PURE_STORE.assets}/logo-aqua.webp`} portalKey="purepeptidelabs">
     <div className="ppl" data-view={view}>
+      {representative?.code !== 'LILY60' && representative && <div role="status" style={{padding:16,textAlign:'center'}}>Your Pure Peptide Labs representative: <strong>{representative.name}</strong></div>}
+      {repError && <div role="alert" style={{padding:16}}>{repError} <Link to="/purepeptidelabs?rep=LILY60">Shop with Lily Graham</Link></div>}
       <div className="ppl-edition-bar"><span>One brand. Your expression.</span><div className="ppl-edition-switch" role="group" aria-label="Storefront style">
         <button type="button" aria-pressed={isHis} onClick={() => selectView('his')}>His</button>
         <button type="button" aria-pressed={!isHis} onClick={() => selectView('hers')}>Hers</button>
