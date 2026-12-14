@@ -1,4 +1,4 @@
-import { PureChristmasBanner, PureChristmasPosters, PureChristmasNews, isPureChristmasActive } from '../../components/PureChristmas';
+import { PureChristmasBanner, PureChristmasDecorations, PureChristmasPosters, PureChristmasNews, isPureChristmasActive } from '../../components/PureChristmas';
 import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import PublicLayout from '../../components/layout/PublicLayout';
@@ -124,8 +124,8 @@ export default function PurePeptideLabsStorefront({repCode}:{repCode?:string} = 
   }
   return <PublicLayout isolatedPortal portalHomePath="/purepeptidelabs" portalName={PURE_STORE.name}
     portalLogoSrc={`${PURE_STORE.assets}/logo-aqua.webp`} portalKey="purepeptidelabs">
-    <div className="ppl" data-view={view}>
-      {christmasActive && <PureChristmasBanner />}
+    <div className={christmasActive ? "ppl ppl-christmas-season" : "ppl"} data-view={view}>
+      {christmasActive && <><PureChristmasBanner /><PureChristmasDecorations /></>}
       {representative?.code !== 'LILY60' && representative && <div role="status" style={{padding:16,textAlign:'center'}}>Your Pure Peptide Labs representative: <strong>{representative.name}</strong></div>}
       {repError && <div role="alert" style={{padding:16}}>{repError} <Link to="/purepeptidelabs?rep=LILY60">Shop with Lily Graham</Link></div>}
       <div className="ppl-edition-bar"><span>One brand. Your expression.</span><div className="ppl-edition-switch" role="group" aria-label="Storefront style">
