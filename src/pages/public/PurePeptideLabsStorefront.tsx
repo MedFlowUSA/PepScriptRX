@@ -7,7 +7,7 @@ import { supabase } from '../../lib/supabase';
 import { computeInventoryStatus } from '../../lib/inventoryStatus';
 import { buildPureCart, mapPureCatalogRow, PURE_CATALOG_SELECT, PURE_STORE, pureProductImage, type PureCatalogProduct, type PureCatalogRow } from '../../lib/purePeptideLabsCatalog';
 import './PurePeptideLabsStorefront.css';
-import { readPureReferral, savePureReferral, withPureRep } from '../../lib/pureReferral';
+import { savePureReferral, withPureRep } from '../../lib/pureReferral';
 import { applyPureQuote, collectionLines, quotePureCart, type PureCollection, type PureQuote } from '../../lib/pureCollections';
 
 const money = (value: number) => new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD' }).format(value);
@@ -21,7 +21,7 @@ export default function PurePeptideLabsStorefront({repCode}:{repCode?:string} = 
   const [representative, setRepresentative] = useState<{code:string;name:string}|null>(null);
   const [repError,setRepError] = useState('');
   useEffect(()=>{let cancelled=false; setRepresentative(null);setRepError('');
-    const code=requestedRep?.trim().toUpperCase() || readPureReferral(localStorage);
+    const code=requestedRep?.trim().toUpperCase() || PURE_STORE.owner;
     void supabase?.rpc('pure_store_representative',{p_code:code}).then(({data,error})=>{
       if(cancelled)return;
       if(error||!data){setRepError('This representative link is unavailable. Please use the store owner link.');return;}
