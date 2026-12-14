@@ -1911,8 +1911,8 @@ function portalCartCouponTokens(cart: PortalCartOrder, activeScopeCode: string):
 }
 
 function selectBestPortalPromoMatch(promos: AactivatedCheckoutPromo[], cart: PortalCartOrder, activeScopeCode: string, allowAnyScope: boolean): AactivatedCheckoutPromo | null {
-  // PURE25 belongs only to Pure, including in legacy checkouts that allow any scope.
-  promos = promos.filter((promo) => promo.discount_code?.trim().toUpperCase() !== 'PURE25'
+  // Pure customer codes belong only to Pure, including in legacy checkouts that allow any scope.
+  promos = promos.filter((promo) => !['PURE25', 'PURECHRISTMAS'].includes(promo.discount_code?.trim().toUpperCase() ?? '')
     || normalizeCouponToken(activeScopeCode || cart.scope_code) === 'PUREPEPTIDELABS');
   // KATHY30 belongs only to Ginto, including in legacy checkouts that allow any scope.
   promos = promos.filter((promo) => promo.discount_code?.trim().toUpperCase() !== GINTO_KATHY_DISCOUNT_CODE
