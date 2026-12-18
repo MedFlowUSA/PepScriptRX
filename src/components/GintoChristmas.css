@@ -1,0 +1,37 @@
+.ginto-christmas-banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  padding: 30px 24px 17px;
+  background: #193b2c;
+  color: #fff;
+  border-bottom: 2px solid #c9a96a;
+  text-align: center;
+}
+.ginto-christmas-banner strong { color: #fff7e4; font-family: Georgia, serif; font-size: 21px; font-weight: 500; }
+.ginto-christmas-banner p { margin: 5px 0 0; font-size: 13px; line-height: 1.5; }
+.ginto-christmas-banner a { color: #fff7e4; font-size: 13px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; }
+.ginto-christmas-banner a:focus-visible { outline: 2px solid #fff; outline-offset: 4px; }
+.ginto-christmas-star { color: #e6c982; font-size: 30px; }
+.ginto-christmas-lights { position: absolute; top: 0; left: 0; right: 0; height: 16px; display: flex; justify-content: space-around; overflow: hidden; border-top: 2px solid #0c251a; pointer-events: none; }
+.ginto-christmas-lights i { width: 6px; height: 10px; margin-top: 1px; border-radius: 40% 40% 55% 55%; background: #f6d18a; box-shadow: 0 0 6px #f6d18a; }
+.ginto-christmas-lights i:nth-child(3n) { background: #e48d83; box-shadow: 0 0 6px #e48d83; }
+.ginto-christmas-lights i:nth-child(3n + 1) { background: #a9d2bc; box-shadow: 0 0 6px #a9d2bc; }
+.ginto-christmas-snow { position: fixed; inset: 0; overflow: hidden; z-index: 30; pointer-events: none; }
+.ginto-christmas-snow span { position: absolute; top: -30px; color: #fff; opacity: .72; font-size: var(--flake-size); line-height: 1; text-shadow: 0 1px 3px #182e25; animation: ginto-snowfall var(--fall-duration) linear var(--fall-delay) infinite; }
+@keyframes ginto-snowfall {
+  from { transform: translate3d(0, -30px, 0) rotate(0deg); }
+  to { transform: translate3d(var(--flake-drift), calc(100vh + 60px), 0) rotate(240deg); }
+}
+@media (max-width: 600px) {
+  .ginto-christmas-banner { flex-wrap: wrap; gap: 8px 16px; padding: 26px 16px 14px; }
+  .ginto-christmas-banner strong { font-size: 18px; }
+  .ginto-christmas-banner p { font-size: 12px; }
+  .ginto-christmas-star { display: none; }
+  .ginto-christmas-snow span:nth-child(n + 17) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ginto-christmas-snow { display: none; }
+}

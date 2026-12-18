@@ -4,6 +4,7 @@ import { Link, useNavigate, useLocation, useParams } from 'react-router-dom';
 import PublicLayout from '../../components/layout/PublicLayout';
 import ProductPurityGuaranteeBadge from '../../components/ProductPurityGuaranteeBadge';
 import AACTIVATEDRXVerificationBadge from '../../components/AACTIVATEDRXVerificationBadge';
+import GintoChristmas from '../../components/GintoChristmas';
 import { RX_PLUS_DISTRIBUTORS, collapseHghCatalogProducts, getDistributorProducts, normalizeHghCatalogProduct } from '../../data/rxPlus';
 import type { RxPlusCategory, DistributorCatalogProduct } from '../../data/rxPlus';
 import { usePageMeta } from '../../hooks/usePageMeta';
@@ -3264,6 +3265,7 @@ export default function RxPlusDistributorPortal() {
       portalLogoSrc={isEhwSubPortal ? portalConfig?.logoSrc : isEmpirePortal ? MARK_LOGO_SRC : isGuyPortal ? GUY_LOGO_SRC : isRobertPortal ? ROBERT_LOGO_SRC : isScottPortal ? SCOTT_LOGO_SRC : isAlphaPortal ? ALPHA_LOGO_SRC : isOptimaxPortal ? OPTIMAX_LOGO_SRC : isRoninPortal ? RONIN_LOGO_SRC : isAgPrimePortal ? AG_PRIME_LOGO_SRC : isVyigenixPortal ? VYIGENIX_LOGO_SRC : isRockPhormPortal ? ROCKPHORM_LOGO_SRC : isAuroraPortal ? AURORA_LOGO_SRC : isZenoraPortal ? ZENORA_LOGO_SRC : isPhysioPeptidesPortal ? PHYSIOPEPTIDES_LOGO_SRC : isGintoPortal ? GINTO_LOGO_SRC : isBeastModePortal ? BEASTMODE_LOGO_SRC : isAnatoliaPortal ? ANATOLIA_LOGO_SRC : undefined}
       portalKey={portalConfig?.id}
     >
+      {isGintoPortal && <GintoChristmas />}
       {(isAgPrimePortal || isGuyPortal) && (
         <button
           className={`agprime-cart-corner ${isGuyPortal ? 'aactivated-cart-corner' : ''}`}
